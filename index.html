@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta name="description" content="An interactive recreation of the Sword Art Online opening, rendered in Canvas 2D and real-time WebGL." />
+    <title>Link Start — Aincrad Motion Lab</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="identity">
+          <svg class="brand-mark" width="37" height="37" viewBox="0 0 37 37" fill="none" aria-hidden="true">
+            <rect x=".5" y=".5" width="36" height="36" rx="4" stroke="currentColor" stroke-opacity=".35" />
+            <path d="m18.5 7.5 11 11-11 11-11-11 11-11Z" stroke="currentColor" />
+            <path d="m18.5 12 6.5 6.5-6.5 6.5-6.5-6.5 6.5-6.5Z" stroke="currentColor" stroke-opacity=".55" />
+            <path d="M18.5 16v5m-2.5-2.5h5" stroke="currentColor" />
+          </svg>
+          <div><strong>AINCRAD</strong><span>MOTION LAB</span></div>
+        </div>
+        <div class="header-status"><span></span> SEQUENCE ONLINE</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span></span> MOTION STUDY <b>/</b> 001</p>
+          <h1 id="page-title">Link Start<span>.</span></h1>
+          <p class="intro-copy">An interactive recreation of the <em>Sword Art Online</em> opening.</p>
+        </div>
+        <div class="mode-panel">
+          <span class="mode-label" id="mode-label">RENDER MODE</span>
+          <div class="mode-switch" role="group" aria-labelledby="mode-label">
+            <button type="button" id="mode-2d" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 15h6m-3-6v6"/></svg>
+              <span>2D Canvas</span>
+            </button>
+            <button type="button" id="mode-3d" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9L4 7.5m8 4.5 8-4.5M12 12v9"/></svg>
+              <span>3D WebGL</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="player" id="player" aria-label="Link Start animation" aria-describedby="sequence-description">
+        <p class="visually-hidden" id="sequence-description">Blue particles rise from darkness. A gold wave of characters fills the frame and resolves into the Sword Art Online title.</p>
+        <div class="viewport" id="viewport">
+          <canvas id="canvas-2d" aria-hidden="true"></canvas>
+          <div class="webgl-layer" id="webgl-layer" hidden aria-hidden="true"></div>
+          <div class="title-layer" id="title-layer" aria-hidden="true">
+            <span class="decode-title" id="decode-title"></span>
+            <div class="lockup" id="lockup">
+              <span lang="ja">ソードアート・オンライン</span>
+              <span>SWORD ART ONLINE</span>
+            </div>
+            <div class="title-flash" id="title-flash"></div>
+          </div>
+          <div class="viewport-overlay" aria-hidden="true"></div>
+          <div class="viewport-hud" aria-hidden="true">
+            <i class="corner top-left"></i><i class="corner top-right"></i>
+            <i class="corner bottom-left"></i><i class="corner bottom-right"></i>
+            <span class="hud-label"><b>LIVE RENDER</b><span id="hud-mode">CANVAS / 2D</span></span>
+            <span class="hud-index">SAO <b>/</b> OP.01</span>
+            <span class="hud-scene" id="hud-scene"></span>
+            <span class="hud-aspect"><i></i> SIGNAL ACTIVE</span>
+          </div>
+          <button class="poster-play" type="button" id="poster-play" aria-label="Play sequence from the beginning" title="Play sequence">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 19 12 9 18.5Z"/></svg>
+          </button>
+        </div>
+
+        <div class="transport">
+          <button type="button" class="icon-button play-button" id="play" aria-label="Play" title="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="play-icon"><path d="M8 5.5 18 12 8 18.5Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="pause-icon" hidden><path d="M9 6v12m6-12v12"/></svg>
+          </button>
+          <button type="button" class="icon-button" id="replay" aria-label="Restart" title="Restart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.34 5.66M4 6v6h6"/></svg>
+          </button>
+          <output class="time-readout" id="current-time" for="scrubber" aria-live="off">00:00.0</output>
+          <div class="scrubber-wrap">
+            <input id="scrubber" type="range" min="0" value="0" step="0.01" aria-label="Seek through animation" />
+            <div class="scrubber-markers" id="scrubber-markers" aria-hidden="true"></div>
+          </div>
+          <span class="time-readout duration" id="duration"></span>
+          <button type="button" class="icon-button loop-button" id="loop" aria-label="Loop sequence" aria-pressed="false" title="Loop sequence">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4m4-4H7a3 3 0 0 0-3 3v1m4 10-4-4 4-4m-4 4h13a3 3 0 0 0 3-3v-1"/></svg>
+          </button>
+          <button type="button" class="icon-button fullscreen-button" id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </button>
+        </div>
+        <p class="player-notice" id="player-notice" role="status" hidden></p>
+      </section>
+
+      <section class="chapters" aria-labelledby="chapters-title">
+        <div class="chapter-heading">
+          <h2 id="chapters-title">Sequence map</h2>
+          <span><kbd>SPACE</kbd> PLAY / PAUSE</span>
+        </div>
+        <div class="chapter-grid" id="chapter-grid"></div>
+      </section>
+
+      <footer class="site-footer"><span>AINCRAD MOTION LAB <b>/</b> STUDY 001</span><span>INSPIRED BY SWORD ART ONLINE <b>—</b> OPENING 01</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
