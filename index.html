@@ -4,34 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d0d0e" />
-    <meta name="description" content="An interactive recreation of the Sword Art Online opening, rendered in Canvas 2D and real-time WebGL." />
-    <title>Link Start — Aincrad Motion Lab</title>
+    <meta name="description" content="atos.to is an independent game studio exploring immersive worlds and new ways to play." />
+    <title>atos.to — Independent Game Studio</title>
+    <script>
+      try {
+        if (localStorage.getItem('aincrad-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // The default dark theme also works when storage is unavailable.
+      }
+    </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="identity">
-          <svg class="brand-mark" width="37" height="37" viewBox="0 0 37 37" fill="none" aria-hidden="true">
-            <rect x=".5" y=".5" width="36" height="36" rx="4" stroke="currentColor" stroke-opacity=".35" />
-            <path d="m18.5 7.5 11 11-11 11-11-11 11-11Z" stroke="currentColor" />
-            <path d="m18.5 12 6.5 6.5-6.5 6.5-6.5-6.5 6.5-6.5Z" stroke="currentColor" stroke-opacity=".55" />
-            <path d="M18.5 16v5m-2.5-2.5h5" stroke="currentColor" />
-          </svg>
-          <div><strong>AINCRAD</strong><span>MOTION LAB</span></div>
-        </div>
-        <div class="header-status"><span></span> SEQUENCE ONLINE</div>
-      </div>
+    <header class="site-header" id="site-header">
+      <a class="identity" href="#home" aria-label="atos.to home">
+        <svg class="brand-mark" width="37" height="37" viewBox="0 0 37 37" fill="none" aria-hidden="true">
+          <rect x=".5" y=".5" width="36" height="36" rx="4" stroke="currentColor" stroke-opacity=".35" />
+          <path d="m18.5 7.5 11 11-11 11-11-11 11-11Z" stroke="currentColor" />
+          <path d="m18.5 12 6.5 6.5-6.5 6.5-6.5-6.5 6.5-6.5Z" stroke="currentColor" stroke-opacity=".55" />
+          <path d="M18.5 16v5m-2.5-2.5h5" stroke="currentColor" />
+        </svg>
+        <span class="mobile-wordmark"><strong>atos.to</strong><span>GAME STUDIO</span></span>
+      </a>
+      <button class="menu-trigger" type="button" id="menu-trigger" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h13M3 17h18"/></svg><span>MENU</span>
+      </button>
+      <span class="rail-note" aria-hidden="true">atos.to</span>
     </header>
 
-    <main class="layout">
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow"><span></span> MOTION STUDY <b>/</b> 001</p>
-          <h1 id="page-title">Link Start<span>.</span></h1>
-          <p class="intro-copy">An interactive recreation of the <em>Sword Art Online</em> opening.</p>
+    <dialog class="site-menu" id="site-menu" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <h2 class="eyebrow" id="menu-title"><span></span> atos.to</h2>
+        <button class="menu-close icon-button" type="button" id="menu-close" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      <nav class="menu-links" aria-label="Main navigation">
+        <a href="#home"><span>01</span> Home <i aria-hidden="true">↗</i></a>
+        <a href="#games"><span>02</span> Games <i aria-hidden="true">↗</i></a>
+        <a href="#studio"><span>03</span> Studio <i aria-hidden="true">↗</i></a>
+      </nav>
+      <div class="menu-settings">
+        <div class="menu-setting">
+          <span class="mode-label">APPEARANCE</span>
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+            <span id="theme-label">Light mode</span>
+          </button>
         </div>
-        <div class="mode-panel">
-          <span class="mode-label" id="mode-label">RENDER MODE</span>
+        <div class="menu-setting">
+          <span class="mode-label" id="mode-label">ANIMATION RENDERER</span>
           <div class="mode-switch" role="group" aria-labelledby="mode-label">
             <button type="button" id="mode-2d" aria-pressed="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 15h6m-3-6v6"/></svg>
@@ -43,9 +65,12 @@
             </button>
           </div>
         </div>
-      </section>
+        <p class="player-notice" id="player-notice" role="status" hidden></p>
+      </div>
+    </dialog>
 
-      <section class="player" id="player" aria-label="Link Start animation" aria-describedby="sequence-description">
+    <main class="site-main" id="home" tabindex="-1">
+      <section class="player" id="player" aria-label="Studio introduction and Link Start animation" aria-describedby="sequence-description" data-presentation="reel">
         <p class="visually-hidden" id="sequence-description">Blue particles rise from darkness. A gold wave of characters fills the frame and resolves into the Sword Art Online title.</p>
         <div class="viewport" id="viewport">
           <canvas id="canvas-2d" aria-hidden="true"></canvas>
@@ -67,44 +92,119 @@
             <span class="hud-scene" id="hud-scene"></span>
             <span class="hud-aspect"><i></i> SIGNAL ACTIVE</span>
           </div>
-          <button class="poster-play" type="button" id="poster-play" aria-label="Play sequence from the beginning" title="Play sequence">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 19 12 9 18.5Z"/></svg>
-          </button>
-        </div>
-
-        <div class="transport">
-          <button type="button" class="icon-button play-button" id="play" aria-label="Play" title="Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="play-icon"><path d="M8 5.5 18 12 8 18.5Z"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true" id="pause-icon" hidden><path d="M9 6v12m6-12v12"/></svg>
-          </button>
-          <button type="button" class="icon-button" id="replay" aria-label="Restart" title="Restart">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.34 5.66M4 6v6h6"/></svg>
-          </button>
-          <output class="time-readout" id="current-time" for="scrubber" aria-live="off">00:00.0</output>
-          <div class="scrubber-wrap">
-            <input id="scrubber" type="range" min="0" value="0" step="0.01" aria-label="Seek through animation" />
-            <div class="scrubber-markers" id="scrubber-markers" aria-hidden="true"></div>
+          <div class="hero-content" id="hero-content">
+            <div class="hero-inner layout">
+              <div class="hero-copy">
+                <p class="eyebrow"><span></span> INDEPENDENT GAME STUDIO <b>/</b> 001</p>
+                <h1 id="hero-title" tabindex="-1">Worlds in<br>the making<span>.</span></h1>
+                <p>We’re <strong>atos.to</strong>, an independent game studio exploring immersive worlds and new ways to play.</p>
+                <div class="hero-actions">
+                  <a class="primary-link" href="#games">Explore our games <span aria-hidden="true">↘</span></a>
+                  <button class="hero-button" type="button" id="replay-intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18 12 8 18.5Z"/></svg> Replay intro</button>
+                </div>
+              </div>
+              <div class="hero-meta">
+                <span><i></i> LINK START <b>/</b> STUDIO REEL <b>/</b> <span id="hero-mode">2D</span></span>
+                <div>
+                  <button class="hero-button" type="button" id="hero-motion" aria-label="Pause hero animation" title="Pause hero animation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" id="hero-pause-icon"><path d="M9 6v12m6-12v12"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" id="hero-play-icon" hidden><path d="M8 5.5 18 12 8 18.5Z"/></svg>
+                    <span id="hero-motion-label">Pause motion</span>
+                  </button>
+                  <button class="hero-button" type="button" id="sequence-toggle" aria-expanded="false" aria-controls="sequence-controls">Sequence controls <span aria-hidden="true">+</span></button>
+                </div>
+              </div>
+            </div>
           </div>
-          <span class="time-readout duration" id="duration"></span>
-          <button type="button" class="icon-button loop-button" id="loop" aria-label="Loop sequence" aria-pressed="false" title="Loop sequence">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4m4-4H7a3 3 0 0 0-3 3v1m4 10-4-4 4-4m-4 4h13a3 3 0 0 0 3-3v-1"/></svg>
-          </button>
-          <button type="button" class="icon-button fullscreen-button" id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-          </button>
+          <div class="intro-controls" id="intro-controls" hidden>
+            <div class="intro-caption"><span>LINK START <b>/</b> STUDIO INTRO</span><progress id="intro-progress" value="0" max="10.2" aria-label="Intro progress"></progress></div>
+            <button class="hero-button skip-button" type="button" id="skip-intro">Skip intro <span aria-hidden="true">↗</span></button>
+          </div>
         </div>
-        <p class="player-notice" id="player-notice" role="status" hidden></p>
+
+        <div class="sequence-controls layout" id="sequence-controls" hidden>
+          <div class="transport">
+            <button type="button" class="icon-button play-button" id="play" aria-label="Play" title="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true" id="play-icon"><path d="M8 5.5 18 12 8 18.5Z"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" id="pause-icon" hidden><path d="M9 6v12m6-12v12"/></svg>
+            </button>
+            <button type="button" class="icon-button" id="replay" aria-label="Restart" title="Restart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.34 5.66M4 6v6h6"/></svg>
+            </button>
+            <output class="time-readout" id="current-time" for="scrubber" aria-live="off">00:00.0</output>
+            <div class="scrubber-wrap">
+              <input id="scrubber" type="range" min="0" value="0" step="0.01" aria-label="Seek through animation" />
+              <div class="scrubber-markers" id="scrubber-markers" aria-hidden="true"></div>
+            </div>
+            <span class="time-readout duration" id="duration"></span>
+            <button type="button" class="icon-button loop-button" id="loop" aria-label="Loop sequence" aria-pressed="false" title="Loop sequence">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4m4-4H7a3 3 0 0 0-3 3v1m4 10-4-4 4-4m-4 4h13a3 3 0 0 0 3-3v-1"/></svg>
+            </button>
+            <button type="button" class="icon-button fullscreen-button" id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
+          </div>
+          <section class="chapters" aria-labelledby="chapters-title">
+            <div class="chapter-heading">
+              <h2 id="chapters-title">Sequence map</h2>
+              <span><kbd>SPACE</kbd> PLAY / PAUSE</span>
+            </div>
+            <div class="chapter-grid" id="chapter-grid"></div>
+          </section>
+        </div>
       </section>
 
-      <section class="chapters" aria-labelledby="chapters-title">
-        <div class="chapter-heading">
-          <h2 id="chapters-title">Sequence map</h2>
-          <span><kbd>SPACE</kbd> PLAY / PAUSE</span>
+      <section class="games layout" id="games" aria-labelledby="games-title" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> 01 <b>/</b> THE LINEUP</p>
+            <h2 id="games-title">Upcoming games<span>.</span></h2>
+          </div>
+          <p>A first look at our lineup. We’ll share titles, platforms, and footage as each project takes shape.</p>
         </div>
-        <div class="chapter-grid" id="chapter-grid"></div>
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="game-art game-art-orbit" aria-hidden="true">
+              <span>PROJECT FILE / 01</span>
+              <svg viewBox="0 0 320 174" fill="none" stroke="currentColor">
+                <circle cx="160" cy="87" r="58" opacity=".24" stroke-dasharray="2 5"/><circle cx="160" cy="87" r="43" opacity=".7"/><circle cx="160" cy="87" r="28" opacity=".4"/>
+                <g transform="rotate(-23 160 87)"><ellipse cx="160" cy="87" rx="97" ry="31"/><ellipse cx="160" cy="87" rx="97" ry="22" opacity=".3"/></g><path d="M154 87h12m-6-6v12" opacity=".7"/><circle cx="235" cy="50" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="game-card-info"><h3>Project 01</h3><p>To be announced</p></div>
+          </article>
+          <article class="game-card">
+            <div class="game-art game-art-gate" aria-hidden="true">
+              <span>PROJECT FILE / 02</span>
+              <svg viewBox="0 0 320 174" fill="none" stroke="currentColor">
+                <path d="m160 24 83 63-83 63-83-63Z" opacity=".27"/><path d="m160 36 65 51-65 51-65-51Z"/><path d="m160 48 49 39-49 39-49-39Z" opacity=".65"/>
+                <path d="m160 61 34 26-34 26-34-26Z" opacity=".36"/><path d="M160 18v138M65 87h190" opacity=".18" stroke-dasharray="3 5"/><circle cx="160" cy="87" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="game-card-info"><h3>Project 02</h3><p>To be announced</p></div>
+          </article>
+          <article class="game-card">
+            <div class="game-art game-art-signal" aria-hidden="true">
+              <span>PROJECT FILE / 03</span>
+              <svg viewBox="0 0 320 174" fill="none" stroke="currentColor">
+                <circle cx="160" cy="87" r="54" opacity=".32"/><circle cx="160" cy="87" r="42" opacity=".48"/><circle cx="160" cy="87" r="29" opacity=".5"/>
+                <path d="M88 87h33l12 15 15-40 15 55 12-30h57"/><path d="M88 63h144M88 112h144" opacity=".22" stroke-dasharray="3 5"/><circle cx="232" cy="87" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="game-card-info"><h3>Project 03</h3><p>To be announced</p></div>
+          </article>
+        </div>
       </section>
 
-      <footer class="site-footer"><span>AINCRAD MOTION LAB <b>/</b> STUDY 001</span><span>INSPIRED BY SWORD ART ONLINE <b>—</b> OPENING 01</span></footer>
+      <section class="studio layout" id="studio" aria-labelledby="studio-title" tabindex="-1">
+        <p class="eyebrow"><span></span> 02 <b>/</b> THE STUDIO</p>
+        <div>
+          <h2 id="studio-title">atos<span>.</span>to</h2>
+          <p>We’re building games and sharing the experiments along the way. Link Start is our first motion study: a browser-rendered homage to the opening of <em>Sword Art Online</em>.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer layout"><span>atos.to <b>/</b> INDEPENDENT GAME STUDIO</span><a href="#home">BACK TO TOP ↑</a></footer>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

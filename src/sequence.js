@@ -3,6 +3,11 @@ export const duration = 10.2;
 export const posterTime = 3.46;
 export const titleText = 'sword art online';
 
+export function getReelTime(elapsed) {
+  // Ease both ways through the signal/data-field overlap for a seamless hero loop.
+  return posterTime + 0.29 * (1 - Math.cos(elapsed / 8 * 2 * Math.PI)) / 2;
+}
+
 export const chapters = [
   { id: 'signal', name: 'The Signal', start: 0, preview: 1.95 },
   { id: 'field', name: 'Data Field', start: 2.7, preview: 4.11 },
