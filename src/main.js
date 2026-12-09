@@ -1,16 +1,10 @@
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import './style.css';
 import { createCanvasRenderer } from './render2d.js';
 import { chapters, duration, formatTime, getChapter, getFrame, getReelTime, posterTime, titleText } from './sequence.js';
 import { glyphs, hash } from './field.js';
+import { setupSiteNavigation } from './site-navigation.js';
 
 const byId = (id) => document.getElementById(id);
-const themeToggle = byId('theme-toggle');
-const themeLabel = byId('theme-label');
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const root = document.documentElement;
+byId('menu-settings').append(byId('renderer-settings').content);
 const player = byId('player');
 const viewport = byId('viewport');
 const canvas = byId('canvas-2d');
@@ -35,7 +29,6 @@ const heroMotionButton = byId('hero-motion');
 const sequenceToggle = byId('sequence-toggle');
 const sequenceControls = byId('sequence-controls');
 const menu = byId('site-menu');
-const menuTrigger = byId('menu-trigger');
 const backgroundSections = document.querySelectorAll('.site-header, .games, .studio, .site-footer');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const canvasRenderer = createCanvasRenderer(canvas);
@@ -77,27 +70,6 @@ function rememberIntro() {
     // Visitors can still enter the site when browser storage is blocked.
   }
 }
-
-function applyTheme(theme) {
-  root.dataset.theme = theme;
-  const next = theme === 'light' ? 'Dark' : 'Light';
-  const label = `Switch to ${next.toLowerCase()} mode`;
-  themeLabel.textContent = `${next} mode`;
-  themeToggle.setAttribute('aria-label', label);
-  themeToggle.title = label;
-  themeColor.content = getComputedStyle(root).getPropertyValue('--background').trim();
-}
-
-applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
-themeToggle.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  applyTheme(theme);
-  try {
-    localStorage.setItem('aincrad-theme', theme);
-  } catch {
-    // The current page can still change themes without storage.
-  }
-});
 
 const chapterButtons = chapters.map((chapter, index) => {
   const number = String(index + 1).padStart(2, '0');
@@ -388,29 +360,12 @@ canvasButton.addEventListener('click', () => selectMode('2d'));
 webglButton.addEventListener('click', () => selectMode('3d'));
 fullscreenButton.addEventListener('click', toggleFullscreen);
 
-menuTrigger.addEventListener('click', () => {
-  menu.showModal();
-  document.body.classList.add('menu-open');
-  menuTrigger.setAttribute('aria-expanded', 'true');
-  resetPointer();
-});
-byId('menu-close').addEventListener('click', () => menu.close());
-menu.addEventListener('click', (event) => {
-  if (event.target !== menu) return;
-  const bounds = menu.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) menu.close();
-});
-menu.querySelectorAll('nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menu.close();
-    document.querySelector(link.hash).focus({ preventScroll: true });
-  });
-});
-menu.addEventListener('close', () => {
-  menuTrigger.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('menu-open');
-  lastTick = undefined;
-  requestRender();
+setupSiteNavigation({
+  onOpen: resetPointer,
+  onClose() {
+    lastTick = undefined;
+    requestRender();
+  },
 });
 
 document.addEventListener('fullscreenchange', updateFullscreen);
