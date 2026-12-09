@@ -106,7 +106,7 @@ const chapterButtons = chapters.map((chapter, index) => {
   button.className = 'chapter';
   button.innerHTML = `
     <span class="chapter-thumb" data-chapter="${chapter.id}" aria-hidden="true">
-      <canvas></canvas>${chapter.id === 'title' ? '<span lang="ja">ソードアート・オンライン</span>' : ''}
+      <canvas></canvas>${chapter.id === 'title' ? `<span class="chapter-thumb-title">${titleText}</span>` : ''}
     </span>
     <span class="chapter-meta">
       <span class="chapter-time"><b>${number}</b><span></span>${formatTime(chapter.start)}</span>

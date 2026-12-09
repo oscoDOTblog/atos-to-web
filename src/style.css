@@ -1,11 +1,3 @@
-@font-face {
-  font-family: 'Noto Sans JP';
-  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-119-800-normal.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --background: #0d0d0e;
@@ -155,7 +147,7 @@ h1 span, .section-heading h2 span, .studio h2 span { color: var(--amber); }
   text-shadow: 0 0 .25em #9ce4ff75, 0 0 .7em #558dc253;
 }
 .lockup span { display: block; }
-.lockup span[lang='ja'] { font: 800 clamp(19px, 6.2cqw, 84px)/1.12 'Noto Sans JP', 'Hiragino Sans', sans-serif; letter-spacing: -.065em; }
+.lockup-name { font-size: clamp(45px, 15cqw, 148px); font-weight: 700; line-height: .95; letter-spacing: -.075em; }
 .lockup span + span { font: 700 clamp(8px, 1.85cqw, 23px)/1.2 'Space Grotesk Variable', sans-serif; letter-spacing: .38em; margin-top: .5em; padding-left: .38em; }
 .title-flash { position: absolute; inset: 0; background: #dceef6; }
 
@@ -273,7 +265,7 @@ kbd { display: inline-block; margin-right: 5px; padding: 4px 5px; border: 1px so
 .chapter[aria-current] { background: var(--chapter-active); border-color: var(--chapter-active-border); }
 .chapter-thumb { position: relative; overflow: hidden; display: block; width: 100%; height: 48px; border: 1px solid #ffffff16; border-radius: 3px; background: #040608; }
 .chapter-thumb canvas { width: 100%; height: 100%; display: block; object-fit: cover; }
-.chapter-thumb span[lang='ja'] { position: absolute; inset: 0; display: grid; place-items: center; font: 800 5px/1 'Noto Sans JP', sans-serif; white-space: nowrap; color: #8bd5ff; text-shadow: 0 0 4px #a1eaff; }
+.chapter-thumb-title { position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px/1 'Space Grotesk Variable', sans-serif; color: #8bd5ff; text-shadow: 0 0 4px #a1eaff; }
 .chapter-meta { display: grid; gap: 5px; min-width: 0; }
 .chapter-time { display: flex; align-items: center; gap: 6px; color: var(--muted); font: 9px/1 var(--mono); white-space: nowrap; }
 .chapter-time b { font-weight: 500; color: var(--quiet); }

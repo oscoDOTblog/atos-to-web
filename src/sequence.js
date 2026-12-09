@@ -1,7 +1,7 @@
 // Timeline positions are in seconds, matching the timing of the reference GIF.
 export const duration = 10.2;
 export const posterTime = 3.46;
-export const titleText = 'sword art online';
+export const titleText = 'atos.to';
 
 export function getReelTime(elapsed) {
   // Ease both ways through the signal/data-field overlap for a seamless hero loop.
