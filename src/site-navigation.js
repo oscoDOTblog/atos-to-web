@@ -1,3 +1,5 @@
+import { glyphs, hash } from './field.js';
+
 export function setupSiteNavigation({ onOpen, onClose } = {}) {
   const menu = document.getElementById('site-menu');
   const trigger = document.getElementById('menu-trigger');
@@ -5,6 +7,7 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
   const themeLabel = document.getElementById('theme-label');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let closeToken = 0;
 
   function applyTheme(theme) {
@@ -28,6 +31,40 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
     }
   });
 
+  function decodeMenu() {
+    const words = menu.querySelectorAll('.menu-links .menu-word');
+    if (!words.length || reducedMotion.matches) return;
+    words.forEach((word, index) => {
+      const link = word.closest('a');
+      const letters = [...word.textContent];
+      link.setAttribute('aria-label', letters.join(''));
+      word.dataset.scrambling = '';
+      const start = performance.now() + 160 + index * 90;
+      function frame(now) {
+        if (!menu.open || menu.hasAttribute('closing')) {
+          word.textContent = letters.join('');
+          delete word.dataset.scrambling;
+          link.removeAttribute('aria-label');
+          return;
+        }
+        const progress = Math.min(1, Math.max(0, (now - start) / 460));
+        const line = letters.map((letter, position) => {
+          if (letter === ' ' || position < progress * (letters.length + 1)) return letter;
+          return glyphs[Math.floor(hash(position, Math.floor(now / 42)) * glyphs.length)];
+        }).join('');
+        word.textContent = line;
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          word.textContent = letters.join('');
+          delete word.dataset.scrambling;
+          link.removeAttribute('aria-label');
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
   trigger.addEventListener('click', () => {
     if (menu.hasAttribute('closing')) {
       // Reverse an in-flight close; the dialog is still technically open.
@@ -41,6 +78,7 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
     menu.removeAttribute('closing');
     document.body.classList.add('menu-open');
     trigger.setAttribute('aria-expanded', 'true');
+    decodeMenu();
     onOpen?.();
   });
 
