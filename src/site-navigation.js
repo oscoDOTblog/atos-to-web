@@ -5,6 +5,7 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
   const themeLabel = document.getElementById('theme-label');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const root = document.documentElement;
+  let closeToken = 0;
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
@@ -28,16 +29,34 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
   });
 
   trigger.addEventListener('click', () => {
+    if (menu.hasAttribute('closing')) {
+      // Reverse an in-flight close; the dialog is still technically open.
+      closeToken++;
+      menu.removeAttribute('closing');
+      return;
+    }
+    if (menu.open) return;
+    closeToken++;
     menu.showModal();
+    menu.removeAttribute('closing');
     document.body.classList.add('menu-open');
     trigger.setAttribute('aria-expanded', 'true');
     onOpen?.();
   });
-  document.getElementById('menu-close').addEventListener('click', () => menu.close());
+
+  function closeMenu() {
+    if (!menu.open) return;
+    // The exit animation styles key off [closing]; the close event then
+    // waits for the transition before fully hiding the dialog.
+    menu.setAttribute('closing', '');
+    menu.close();
+  }
+
+  document.getElementById('menu-close').addEventListener('click', closeMenu);
   menu.addEventListener('click', (event) => {
     if (event.target !== menu) return;
     const bounds = menu.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) menu.close();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeMenu();
   });
   menu.querySelectorAll('nav a').forEach((link) => {
     const target = new URL(link.href);
@@ -48,13 +67,25 @@ export function setupSiteNavigation({ onOpen, onClose } = {}) {
     }
     link.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      menu.close();
+      closeMenu();
       document.getElementById(target.hash.slice(1))?.focus({ preventScroll: true });
     });
   });
+  menu.addEventListener('cancel', () => menu.setAttribute('closing', ''));
   menu.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
-    onClose?.();
+    const token = ++closeToken;
+    const finish = () => {
+      if (token !== closeToken) return;
+      menu.removeAttribute('closing');
+      onClose?.();
+    };
+    if (menu.hasAttribute('closing') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      menu.addEventListener('transitionend', finish, { once: true });
+      setTimeout(finish, 450);
+    } else {
+      finish();
+    }
   });
 }
