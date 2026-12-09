@@ -300,7 +300,6 @@ kbd { display: inline-block; margin-right: 5px; padding: 4px 5px; border: 1px so
     radial-gradient(ellipse at center, var(--game-glow), #101013 77%);
   color: var(--game-ink);
 }
-.game-art-orbit { --game-glow: #623a19; --game-ink: #ffd591; }
 .game-art-gate { --game-glow: #203d53; --game-ink: #a9dcff; }
 .game-art-signal { --game-glow: #482f57; --game-ink: #e1b5ff; }
 .game-art > span { position: absolute; z-index: 1; inset: 12px auto auto 12px; font: 500 9px/1 var(--mono); letter-spacing: .09em; }
