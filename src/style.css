@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-119-800-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --background: #0d0d0e;
@@ -147,8 +155,8 @@ h1 span, .section-heading h2 span, .studio h2 span { color: var(--amber); }
   text-shadow: 0 0 .25em #9ce4ff75, 0 0 .7em #558dc253;
 }
 .lockup span { display: block; }
-.lockup-name { font-size: clamp(45px, 15cqw, 148px); font-weight: 700; line-height: .95; letter-spacing: -.075em; }
-.lockup span + span { font: 700 clamp(8px, 1.85cqw, 23px)/1.2 'Space Grotesk Variable', sans-serif; letter-spacing: .38em; margin-top: .5em; padding-left: .38em; }
+.lockup-kana { font: 800 clamp(17px, 6.2cqw, 86px)/1.12 'Noto Sans JP', 'Hiragino Sans', sans-serif; letter-spacing: -.05em; }
+.lockup-name { font-size: clamp(14px, 2.9cqw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: .2em; margin-top: .45em; padding-left: .2em; }
 .title-flash { position: absolute; inset: 0; background: #dceef6; }
 
 .viewport-hud { color: #b1aaa0; font: 500 9px/1.1 var(--mono); letter-spacing: .11em; }
