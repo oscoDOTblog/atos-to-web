@@ -1,0 +1,99 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: aws-production
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - name: Check out the SHA-256 repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '26'
+          cache: npm
+
+      - name: Build static site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check deployment configuration
+        shell: bash
+        env:
+          DEPLOY_ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          : "${AWS_REGION:?Set AWS_REGION}"
+          : "${SITE_BUCKET:?Set AWS_SITE_BUCKET}"
+          : "${DISTRIBUTION_ID:?Set AWS_CLOUDFRONT_DISTRIBUTION_ID}"
+          : "${DEPLOY_ROLE:?Set AWS_DEPLOY_ROLE_ARN}"
+
+      - name: Authenticate to AWS with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: atos-to-web-${{ github.run_id }}
+
+      - name: Upload site to S3
+        shell: bash
+        run: |
+          # Publish assets first and keep old hashed assets usable by cached pages.
+          aws s3 sync dist/assets "s3://${SITE_BUCKET}/assets/" \
+            --cache-control 'public, max-age=31536000, immutable' --only-show-errors
+          aws s3 cp dist/ "s3://${SITE_BUCKET}/" --recursive --exclude 'assets/*' --exclude '*.html' \
+            --cache-control 'public, max-age=300' --only-show-errors
+          aws s3 cp dist/ "s3://${SITE_BUCKET}/" --recursive --exclude '*' --include '*.html' \
+            --cache-control 'no-cache' --only-show-errors
+
+      - name: Invalidate CloudFront cache
+        shell: bash
+        run: |
+          invalidation_id=$(aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" --paths '/*' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$DISTRIBUTION_ID" --id "$invalidation_id"
+
+      - name: Verify the live build on CloudFront
+        shell: bash
+        run: |
+          domain=$(aws cloudfront get-distribution --id "$DISTRIBUTION_ID" \
+            --query Distribution.DomainName --output text)
+          site_url="https://${domain}"
+
+          verify_file() {
+            if ! curl --fail --silent --show-error --compressed --retry 3 --max-time 20 \
+              "${site_url}$1" | cmp - "dist/$2"; then
+              printf 'CloudFront did not serve the expected file at %s\n' "$1" >&2
+              return 1
+            fi
+          }
+
+          verify_file / index.html
+          for page in privacy support terms; do
+            verify_file "/$page" "$page.html"
+          done
+          while IFS= read -r -d '' file; do
+            path=${file#dist/}
+            verify_file "/$path" "$path"
+          done < <(find dist -type f ! -name '*.html' -print0)
+
+          printf 'Verified deployment: %s\n' "$site_url" >> "$GITHUB_STEP_SUMMARY"

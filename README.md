@@ -17,6 +17,10 @@ The pop-up **Menu** contains the light/dark and 2D/3D switches. The site remembe
 
 `npm run build` creates the static site in `dist/`; `npm run preview` serves that build locally.
 
+## Deployment
+
+See [Deploy atos.to to AWS](docs/aws-deployment.md) for the S3 and CloudFront stack, the GitHub Actions configuration, and the public-domain cutover.
+
 ## Where to make changes
 
 | Change | File |
