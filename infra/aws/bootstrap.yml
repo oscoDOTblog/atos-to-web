@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: One-time IAM bootstrap for the atos.to site provisioning stack.
+
+Parameters:
+  SiteStackRegion:
+    Type: String
+    Default: us-east-2
+    Description: Region where infra/aws/site.yml will be deployed.
+
+Resources:
+  ProvisioningRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: atos-to-web-provisioning
+      MaxSessionDuration: 43200
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:root'
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: SiteProvisioning
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # The site stack changes its own stack-scoped IAM role.
+              - Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub 'arn:${AWS::Partition}:cloudformation:${SiteStackRegion}:${AWS::AccountId}:stack/atos-to-web/*'
+              - Effect: Allow
+                Action:
+                  - cloudformation:ValidateTemplate
+                  - cloudformation:DescribeStacks
+                  - cloudformation:ListStacks
+                  - cloudformation:ListStackResources
+                Resource: '*'
+              - Sid: GitHubOidcProvider
+                Effect: Allow
+                Action:
+                  - iam:CreateOpenIDConnectProvider
+                  - iam:GetOpenIDConnectProvider
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+              - Effect: Allow
+                Action:
+                  - s3:CreateBucket
+                  - s3:PutBucketPolicy
+                  - s3:GetBucketPolicy
+                  - s3:PutEncryptionConfiguration
+                  - s3:PutBucketOwnershipControls
+                  - s3:PutBucketPublicAccessBlock
+                  - s3:ListBucket
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::atos-to-web-*'
+              - Effect: Allow
+                Action: cloudfront:*
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*'
+                  - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:function/*'
+                  - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:cache-policy/*'
+                  - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:origin-access-control/*'
+              - Effect: Allow
+                Action:
+                  - iam:CreateRole
+                  - iam:PutRolePolicy
+                  - iam:GetRole
+                  - iam:PassRole
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/atos-to-web-*'
+                  - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com'
+
+Outputs:
+  ProvisioningRoleArn:
+    Value: !GetAtt ProvisioningRole.Arn
