@@ -59,10 +59,18 @@ Resources:
                   - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:function/*'
                   - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:cache-policy/*'
                   - !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:origin-access-control/*'
+              # CloudFront needs the custom-domain certificate in us-east-1.
+              - Effect: Allow
+                Action:
+                  - acm:RequestCertificate
+                  - acm:DescribeCertificate
+                  - acm:ListCertificates
+                Resource: '*'
               - Effect: Allow
                 Action:
                   - iam:CreateRole
                   - iam:PutRolePolicy
+                  - iam:UpdateAssumeRolePolicy
                   - iam:GetRole
                   - iam:PassRole
                 Resource:

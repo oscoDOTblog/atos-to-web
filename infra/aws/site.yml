@@ -2,10 +2,12 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Private S3 and CloudFront hosting for atos.to, with GitHub Actions deployment.
 
 Parameters:
-  GitHubRepository:
+  GitHubSubjectPrefix:
     Type: String
-    Default: oscoDOTblog/atos-to-web
-    Description: GitHub owner/repository, with the exact casing used in the OIDC subject.
+    # The repository uses GitHub's immutable OIDC subjects: owner@ownerId/repo@repoId.
+    # Check with: gh api repos/OWNER/REPO/actions/oidc/customization/sub
+    Default: repo:oscoDOTblog@9538468/atos-to-web@1489137012
+    Description: OIDC subject prefix for this repository, as GitHub issues it.
   CertificateArn:
     Type: String
     Default: ''
@@ -138,7 +140,7 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepository}:ref:refs/heads/main'
+                token.actions.githubusercontent.com:sub: !Sub '${GitHubSubjectPrefix}:ref:refs/heads/main'
       Policies:
         - PolicyName: PublishSite
           PolicyDocument:
