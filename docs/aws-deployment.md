@@ -29,7 +29,7 @@ GitHub Actions builds the static Vite site, uploads `dist/` to a private Amazon 
 
    This repository uses GitHub's immutable OIDC subjects (`repo:owner@ownerId/repo@repoId:...`). The `GitHubSubjectPrefix` stack parameter must match `gh api repos/oscoDOTblog/atos-to-web/actions/oidc/customization/sub`; a mismatch fails the authentication step with `Not authorized to perform sts:AssumeRoleWithWebIdentity`.
 
-The run summary shows the CloudFront URL. The workflow compares the homepage, `/privacy`, `/support`, `/terms`, and all built assets with the build output. A CloudFront Function maps clean page URLs to HTML objects; the legacy `.html` paths also remain readable. The bucket stays private, and old hashed assets are kept so previously loaded pages can still request their files.
+The run summary shows the CloudFront URL. The workflow compares the homepage, `/privacy`, `/support`, `/terms-of-service`, and all built assets with the build output. A CloudFront Function maps clean page URLs to HTML objects; the `.html` paths also remain readable. The deployment additionally publishes the built `terms-of-service.html` page at the extensionless `/terms-of-service` S3 key with an HTML content type, so the Store metadata URL works even before existing CloudFront routing is updated. The bucket stays private, and old hashed assets are kept so previously loaded pages can still request their files.
 
 ## Cut over the public domain
 
