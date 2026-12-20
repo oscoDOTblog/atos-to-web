@@ -55,7 +55,7 @@ Resources:
       FunctionCode: |
         function handler(event) {
           var request = event.request;
-          var page = /^\/(privacy|support|terms)\/?$/.exec(request.uri);
+          var page = /^\/(privacy|support|terms-of-service)\/?$/.exec(request.uri);
           if (page) {
             request.uri = '/' + page[1] + '.html';
           }

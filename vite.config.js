@@ -16,7 +16,7 @@ export default defineConfig({
   }],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'privacy.html', 'support.html', 'terms.html'],
+      input: ['index.html', 'privacy.html', 'support.html', 'terms-of-service.html'],
     },
   },
 });

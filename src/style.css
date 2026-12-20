@@ -383,6 +383,11 @@ kbd { display: inline-block; margin-right: 5px; padding: 4px 5px; border: 1px so
 .policy ul { padding-inline-start: 21px; }
 .policy li + li { margin-top: 7px; }
 .policy a { color: var(--amber); text-underline-offset: .18em; }
+.policy-table-scroll { max-width: 100%; overflow-x: auto; margin: 0 0 14px; }
+.policy-table { width: 100%; min-width: 540px; border-collapse: collapse; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.policy-table th, .policy-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.policy-table thead th { color: var(--amber); background: var(--amber-surface); }
+.policy-table tbody th { font-weight: 600; width: 25%; }
 .policy .policy-status { display: inline-block; border: 1px solid var(--amber-border); border-radius: 4px; padding: 6px 9px; background: var(--amber-surface); color: var(--amber); font: 500 11px/1.3 var(--mono); }
 
 .player:fullscreen, .player.is-expanded { display: flex; flex-direction: column; border: 0; border-radius: 0; }
