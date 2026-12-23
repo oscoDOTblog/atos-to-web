@@ -25,42 +25,47 @@
       <section class="policy layout">
         <p class="eyebrow"><span></span> LEGAL <b>/</b> PRIVACY</p>
         <h1>Privacy Policy<span>.</span></h1>
-        <p class="policy-status">Last updated: <time datetime="2026-12-20">December 20, 2026</time></p>
+        <p class="policy-status">Last updated: <time datetime="2026-12-23">December 23, 2026</time></p>
 
         <p><strong>mtfallsVR</strong>, operating under the atos.to studio name, is the entity responsible for determining the purposes and means of processing personal information described in this Privacy Policy (the data controller). This studio-wide policy covers our apps, games, websites, and support communications, including Gate Boss on the Meta Horizon Store under the Atemosta developer organization.</p>
+        <p><strong>Gate Boss collects, processes, and stores user data, including in-app purchase (IAP) data from the Meta Horizon Store.</strong> The sections below explain what we collect, how we use it, where it is kept, and <a href="#how-to-delete-data">how to request its deletion</a>.</p>
 
-        <h2 id="what-we-collect">Website and support data</h2>
+        <h2 id="app-data">Data Gate Boss collects and how we use it</h2>
+        <ul>
+          <li><strong>In-app purchase and add-on data.</strong> Gate Boss collects the product IDs (SKUs) of the Gate Boss add-ons you own, the purchase tokens Meta issues for them, and the result of any checkout you start in the game. It collects this data from the Meta Horizon Store each time the game starts and when you claim or buy an add-on. We use the product IDs to unlock and restore your add-ons, such as Purple Gloves, a free downloadable cosmetic. We use the purchase token and checkout result to confirm that a claim or purchase succeeded.</li>
+          <li><strong>Headset and controller data.</strong> During play, Gate Boss collects the position and orientation of your headset and controllers, along with controller button and trigger input. We use this data to render your view and let you interact with objects.</li>
+          <li><strong>Game progress and preferences.</strong> Gate Boss collects and saves your progress and settings, including your glove color. We use this data to restore your game when you return.</li>
+          <li><strong>Connection data.</strong> Gate Boss loads its game files from gate-boss.atos.to. When it does, our hosting and content delivery provider, Amazon Web Services (AWS), receives standard request information such as your IP address, the requested URL, and browser details. This information is used to deliver the game and keep it secure.</li>
+          <li><strong>Support messages.</strong> If you contact us about Gate Boss, we collect your contact information and any details you choose to share. We use them to understand the issue, respond, or handle your request.</li>
+        </ul>
+
+        <h2 id="device-data">Where Gate Boss data is stored and who receives it</h2>
+        <p>Gate Boss stores the product IDs of owned permanent add-ons, your game progress, and your preferences in local storage on your headset. Storing the product IDs lets your add-ons work offline. Gate Boss holds purchase tokens and checkout results temporarily in memory and does not save them. It processes headset and controller data on your headset during play and does not save raw tracking data.</p>
+        <p>When you claim or buy an add-on, Gate Boss sends its product ID to Meta to open checkout. Meta handles checkout, payment details, and the Store’s purchase records. Gate Boss does not send the in-app purchase data, headset and controller data, or game progress it collects to atos.to servers.</p>
+
+        <h2 id="meta-user-id">Meta User ID and payment details</h2>
+        <p>Meta manages your signed-in account and payment method. Gate Boss does not request or receive your Meta User ID, Meta profile, or payment card details.</p>
+
+        <h2 id="what-we-collect">Data our website collects and how we use it</h2>
         <ul>
           <li><strong>Website requests.</strong> When you visit one of our websites, our hosting and content delivery providers receive standard request information such as your IP address, the requested URL, and browser details. They use this information to deliver the site and keep it secure. For sites hosted on Amazon Web Services (AWS), we use Amazon S3 to store website files and Amazon CloudFront to deliver them.</li>
           <li><strong>Theme preference.</strong> The site stores your light or dark theme choice in your browser’s local storage so it can restore that choice when you return.</li>
           <li><strong>Intro preference.</strong> The site sets a first-party cookie when you finish or skip the introduction so it does not automatically replay on your next visit. The cookie expires after one year.</li>
-          <li><strong>Support messages.</strong> If you contact us, we receive your contact information and any details you choose to share. We use those details to understand the issue, respond, or handle your request.</li>
+          <li><strong>Support messages.</strong> If you contact us, we collect your contact information and any details you choose to share. We use those details to understand the issue, respond, or handle your request.</li>
         </ul>
 
-        <h2 id="app-data">Gate Boss add-ons and purchases (IAP and DLC)</h2>
-        <p>When you start Gate Boss on Meta Quest, the game checks the Meta Horizon Store for the Gate Boss add-ons you own. Meta returns product IDs (SKUs) and purchase tokens for those add-ons. Gate Boss uses the product IDs to unlock or restore owned add-ons such as Purple Gloves, a free downloadable cosmetic.</p>
-        <p>When you claim an add-on from inside the game, Gate Boss sends its product ID to Meta to open checkout. Gate Boss uses the purchase token Meta returns to confirm that the claim succeeded. Meta handles checkout, payment details, and the Store’s purchase records.</p>
-        <p>Gate Boss stores the product IDs of owned permanent add-ons in local storage on your headset so the add-ons work offline. It handles purchase tokens temporarily in memory and discards them after processing the Store response. Gate Boss does not send add-on ownership data or purchase tokens to atos.to servers.</p>
-
-        <h2 id="meta-user-id">Meta User ID and account data</h2>
-        <p>Meta handles your signed-in account when it provides checkout and add-on ownership information. The current Gate Boss implementation does not call Meta’s app-scoped User ID (USER_ID) API or collect, store, or transmit your Meta User ID. Gate Boss uses the product IDs and purchase tokens described above to provide access to add-ons.</p>
-
-        <h2 id="device-data">Gate Boss VR tracking and local game data</h2>
-        <p>Gate Boss processes the position and orientation of your headset and controllers, along with controller button and trigger input, to render your view and let you interact with objects. It processes this data on your headset during gameplay and does not save raw tracking data in game saves or send it to atos.to servers. Gate Boss stores your game progress and preferences, including your glove color, locally on your device so it can restore them.</p>
-
-        <h2 id="data-retention">Data use and retention summary</h2>
+        <h2 id="data-retention">Data collection, use, and retention summary</h2>
         <div class="policy-table-scroll" role="region" aria-labelledby="data-retention" tabindex="0">
           <table class="policy-table">
             <thead>
-              <tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Storage and retention</th></tr>
+              <tr><th scope="col">Data we collect</th><th scope="col">How we use it</th><th scope="col">Storage and retention</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Add-on product IDs (SKUs)</th><td>Unlock and restore owned add-ons, including offline access.</td><td>Permanent add-on IDs are cached on the headset until refreshed by the Store or cleared by the user.</td></tr>
-              <tr><th scope="row">Purchase tokens</th><td>Confirm that a Store checkout succeeded.</td><td>Temporary memory during processing; not saved or sent to our servers.</td></tr>
-              <tr><th scope="row">Meta User ID</th><td>Meta manages the signed-in account for checkout and ownership.</td><td>Gate Boss does not retrieve or store the app-scoped User ID.</td></tr>
-              <tr><th scope="row">Headset and controller tracking and input</th><td>Render the VR experience and enable gameplay interactions.</td><td>Processed on-device during gameplay; raw tracking is not saved in game saves or sent to our servers.</td></tr>
-              <tr><th scope="row">Game progress and preferences</th><td>Restore gameplay and settings.</td><td>Local device storage until overwritten or cleared.</td></tr>
-              <tr><th scope="row">Website request information</th><td>Deliver and secure our websites.</td><td>Handled by the hosting and content delivery providers described above.</td></tr>
+              <tr><th scope="row">Gate Boss: add-on product IDs (SKUs)</th><td>Unlock and restore owned add-ons, including offline access.</td><td>Permanent add-on IDs are stored on the headset until refreshed by the Store or cleared by the user.</td></tr>
+              <tr><th scope="row">Gate Boss: purchase tokens and checkout results</th><td>Confirm that a Store claim or purchase succeeded.</td><td>Held temporarily in memory; not saved or sent to our servers.</td></tr>
+              <tr><th scope="row">Gate Boss: headset and controller tracking and input</th><td>Render the VR experience and enable gameplay interactions.</td><td>Processed on the headset during play; raw tracking is not saved or sent to our servers.</td></tr>
+              <tr><th scope="row">Gate Boss: game progress and preferences</th><td>Restore gameplay and settings.</td><td>Stored on the headset until overwritten or cleared.</td></tr>
+              <tr><th scope="row">Gate Boss and website request information</th><td>Deliver and secure our game and websites.</td><td>Handled by the hosting and content delivery providers described above.</td></tr>
               <tr><th scope="row">Website theme and intro preferences</th><td>Remember your choice and whether to replay the intro.</td><td>Theme in browser local storage until changed or cleared; intro cookie expires after one year or can be cleared earlier.</td></tr>
               <tr><th scope="row">Support contact information and messages</th><td>Respond to questions and handle support or deletion requests.</td><td>Retained in support correspondence; deletion may be requested as described below.</td></tr>
             </tbody>
@@ -68,9 +73,13 @@
         </div>
 
         <h2 id="how-to-delete-data">How to request data deletion</h2>
-        <p>You can remove the website’s theme preference and intro cookie by clearing cookies and site data for atos.to in your browser settings.</p>
-        <p>All users, regardless of their country or region, may request deletion of any or all personal data collected or stored by us at any time, free of charge. To request deletion, including deletion of Gate Boss support messages, email <a href="mailto:yo@atos.to?subject=Data%20deletion%20request">yo@atos.to</a> with the subject “Data deletion request.” Include the name of the app or site and enough detail to identify the information you want deleted, such as the email address you used to contact us. You do not need to provide a reason. We may need to verify your identity. If we are legally required to keep specific information, we will explain what must be kept and why.</p>
-        <p>To remove Gate Boss’s add-on cache, saved progress, and preferences from your headset, clear site data for <strong>gate-boss.atos.to</strong> in Meta Quest Browser settings. Gate Boss can restore your add-on ownership from the Store the next time it connects. To request deletion of purchase or account records held by Meta, contact <a href="https://www.meta.com/help/">Meta Support</a>.</p>
+        <p>All users, regardless of their country or region, may request deletion of any or all personal data collected or stored by us or by Gate Boss, including in-app purchase data, at any time and free of charge.</p>
+        <ul>
+          <li><strong>Request deletion by email.</strong> Email <a href="mailto:yo@atos.to?subject=Data%20deletion%20request">yo@atos.to</a> with the subject “Data deletion request.” Include the name of the app or site and enough detail to identify the information you want deleted, such as the email address you used to contact us. You do not need to provide a reason. We may need to verify your identity. If we are legally required to keep specific information, we will explain what must be kept and why.</li>
+          <li><strong>Delete Gate Boss data on your headset.</strong> Clear site data for <strong>gate-boss.atos.to</strong> in Meta Quest Browser settings. This removes the stored add-on product IDs, saved progress, and preferences. Because this data is stored only on your headset, we cannot erase it remotely; if you email us about it, we will help you clear it yourself.</li>
+          <li><strong>Delete website data.</strong> Clear cookies and site data for atos.to in your browser settings to remove the theme preference and intro cookie.</li>
+        </ul>
+        <p>Deleting Gate Boss data does not cancel your purchases. If you open the game again, it collects your add-on product IDs from the Store again to restore what you own. Meta keeps its own purchase and account records; to request their deletion, contact <a href="https://www.meta.com/help/">Meta Support</a>.</p>
       </section>
 
       <footer class="site-footer layout" role="contentinfo">
