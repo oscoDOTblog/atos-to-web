@@ -31,6 +31,7 @@ See [Deploy atos.to to AWS](docs/aws-deployment.md) for the S3 and CloudFront st
 | Three.js camera, depth, and shaders | [`src/render3d.js`](src/render3d.js) |
 | First-visit cookie, pop-up menu, playback, and chapter navigation | [`src/main.js`](src/main.js) |
 | Studio copy and game placeholders | [`index.html`](index.html) |
+| Demo links and covers | [`demos.html`](demos.html), [`public/demos`](public/demos) |
 | Responsive layout, light and dark colors, and title styling | [`src/style.css`](src/style.css) |
 
 For a timing change, edit `getFrame()` in `src/sequence.js` first so both views stay in sync. Change the wave profile or particle motion in `src/field.js` to affect both views. Tune the palette in `src/render2d.js` or the lighting shader in `src/render3d.js` to change the look of one view. Both renderers take the same frame state, so you can switch between them at a fixed playhead to compare changes.

@@ -64,9 +64,11 @@ jobs:
           aws s3 cp dist/ "s3://${SITE_BUCKET}/" --recursive --exclude '*' --include '*.html' \
             --cache-control 'no-cache' --only-show-errors
 
-          # Serve the exact Store metadata URL without needing to change the deployed CloudFront function.
-          aws s3 cp dist/terms-of-service.html "s3://${SITE_BUCKET}/terms-of-service" \
-            --content-type 'text/html; charset=utf-8' --cache-control 'no-cache' --only-show-errors
+          # Serve these exact URLs without needing to change the deployed CloudFront function.
+          for page in demos terms-of-service; do
+            aws s3 cp "dist/$page.html" "s3://${SITE_BUCKET}/$page" \
+              --content-type 'text/html; charset=utf-8' --cache-control 'no-cache' --only-show-errors
+          done
 
       - name: Invalidate CloudFront cache
         shell: bash
@@ -95,12 +97,14 @@ jobs:
           for page in privacy support; do
             verify_file "/$page" "$page.html"
           done
-          verify_file /terms-of-service terms-of-service.html
-          terms_type=$(curl --fail --silent --show-error --retry 3 --max-time 20 -o /dev/null -w '%{content_type}' "${site_url}/terms-of-service")
-          case "$terms_type" in
-            text/html*) ;;
-            *) printf 'Unexpected Terms of Service content type: %s\n' "$terms_type" >&2; exit 1 ;;
-          esac
+          for page in demos terms-of-service; do
+            verify_file "/$page" "$page.html"
+            page_type=$(curl --fail --silent --show-error --retry 3 --max-time 20 -o /dev/null -w '%{content_type}' "${site_url}/$page")
+            case "$page_type" in
+              text/html*) ;;
+              *) printf 'Unexpected content type at /%s: %s\n' "$page" "$page_type" >&2; exit 1 ;;
+            esac
+          done
           while IFS= read -r -d '' file; do
             path=${file#dist/}
             verify_file "/$path" "$path"
