@@ -157,7 +157,7 @@ a { color: inherit; }
 .menu-links { display: grid; }
 .menu-links a { display: grid; grid-template-columns: 25px 1fr auto; gap: 12px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border); text-decoration: none; font-size: clamp(27px, 4.5vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -.06em; }
 .menu-links a:first-child { border-top: 1px solid var(--border); }
-.menu-links a:hover, .menu-links a[aria-current="page"], .menu-links a i { color: var(--amber); }
+.menu-links a:hover, .menu-links a i { color: var(--amber); }
 .menu-links a .menu-num { font: 500 10px/1 var(--mono); color: var(--quiet); }
 .menu-links a i { font-style: normal; font-size: 18px; }
 .menu-settings { display: grid; gap: 17px; margin-top: auto; padding-bottom: env(safe-area-inset-bottom); }
