@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0d0e" />
+    <meta name="description" content="Playable web and WebXR demos you can open in the browser, collected by atos.to." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Demos — atos.to</title>
+    <script>
+      try {
+        if (localStorage.getItem('aincrad-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // The default dark theme also works when storage is unavailable.
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- site-navigation -->
+
+    <main class="site-main">
+      <section class="demos layout" aria-labelledby="demos-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> PLAY <b>/</b> DEMOS</p>
+            <h1 id="demos-title">Demos<span>.</span></h1>
+          </div>
+          <p class="section-heading-copy">Playable demos you can open right in the browser. Each one is credited to its creator.</p>
+        </div>
+        <div class="demo-grid">
+          <!-- To add a demo, copy an article. The cover (1280x720, in public/demos) and the GitHub row are optional. -->
+          <article class="game-card" id="touge-sakura">
+            <a class="demo-cover" href="https://initial-d.anandketan88.workers.dev/" tabindex="-1" aria-hidden="true">
+              <img src="/demos/touge-sakura.jpg" alt="" width="1280" height="720" />
+            </a>
+            <div class="game-card-info">
+              <h2>Touge Sakura</h2>
+              <p>By ketan-ux</p>
+              <p class="demo-description">A downhill touge racer under the cherry blossoms, inspired by Initial D. Plays on desktop, on mobile, and in VR on Meta Quest 3.</p>
+              <dl class="demo-links">
+                <div><dt>Play</dt><dd><a href="https://initial-d.anandketan88.workers.dev/">https://initial-d.anandketan88.workers.dev/</a></dd></div>
+                <div><dt>GitHub</dt><dd><a href="https://github.com/ketan-ux/Initial-D">https://github.com/ketan-ux/Initial-D</a></dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer layout" role="contentinfo">
+        <span>atos.to <b>/</b> DEMOS</span>
+        <nav class="utility-links" aria-label="Help and legal">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/support">Support</a>
+          <a href="/terms-of-service">Terms of Service</a>
+          <a href="/">Back to atos.to</a>
+        </nav>
+      </footer>
+    </main>
+    <script type="module" src="/src/info-page.js"></script>
+  </body>
+</html>
